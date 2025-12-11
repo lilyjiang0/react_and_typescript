@@ -1,6 +1,6 @@
 import React, {useState} from 'react'
 
-function NewTodoForm(props) {
+export const NewTodoForm: React.FC<{addTodo: Function}> = (props) => {
 
     const [desc, setDesc] = useState('');
     const [assigned, setAssigned] = useState('');
@@ -19,10 +19,10 @@ function NewTodoForm(props) {
     //     setDesc(event.target.value);
     // }
 
-    const assignedChange = (event) => {
-        console.log('assigned', event.target.value);
-        setAssigned(event.target.value);
-    }
+    // const assignedChange = (event) => {
+    //     console.log('assigned', event.target.value);
+    //     setAssigned(event.target.value);
+    // }
 
     return (
         <div className='mt-5'>
@@ -33,7 +33,7 @@ function NewTodoForm(props) {
                         type='text' 
                         className='form-control' 
                         required
-                        onChange={assignedChange}
+                        onChange={e => setAssigned(e.target.value)}
                         value={assigned}
                     ></input>
                 </div>
@@ -59,5 +59,3 @@ function NewTodoForm(props) {
         </div>
     )
 }
-
-export default NewTodoForm

@@ -1,9 +1,9 @@
 import './App.css';
-import TodoTable from './components/TodoTable';
+import { TodoTable } from './components/TodoTable';
 import React, {useState} from 'react'
-import NewTodoForm from './components/NewTodoForm';
+import { NewTodoForm } from './components/NewTodoForm';
 
-function App() {
+export const App = () => {
 
   const [showAddTodoForm, setShowAddTodoForm] = useState(false);
 
@@ -18,7 +18,7 @@ function App() {
 
   // Onclick function.
   // Pass in description and assigned value.
-  const addTodo = (description, assigned) => {
+  const addTodo = (description: string, assigned: string) => {
     let rowNumber = 0;
     
     if (todos.length > 0) {
@@ -35,7 +35,7 @@ function App() {
     
   }
 
-  const deleteTodo = (deleteTodoRowNum) => {
+  const deleteTodo = (deleteTodoRowNum: number) => {
     let filtered = todos.filter(function(value) {
       return value.rowNumber !== deleteTodoRowNum
     });
@@ -63,5 +63,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

@@ -2,7 +2,13 @@ import React, {useState} from 'react'
 
 
 // Can only have one parent element.
-function TodoRowItem(props) {
+// Returning a React.FC - Functional component.
+export const TodoRowItem: React.FC<{
+    rowNumber: number, 
+    rowDesc: string, 
+    rowAssigned: string, 
+    deleteTodo: Function
+}> = (props) => {
     return (
         <tr onClick={() => props.deleteTodo(props.rowNumber)}>
             <th scope='row'>{props.rowNumber}</th>
@@ -11,6 +17,3 @@ function TodoRowItem(props) {
         </tr>
     )
 }
-
-// Allow us to use this component in our app.
-export default TodoRowItem
